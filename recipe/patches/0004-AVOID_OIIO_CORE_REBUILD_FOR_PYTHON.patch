@@ -1,4 +1,4 @@
-From b4eccfa76fc6fe1bf47cce6da3f31dd3eaec3e55 Mon Sep 17 00:00:00 2001
+From af707a9737a9b927e6541c5dfdeb3c8d0921f76b Mon Sep 17 00:00:00 2001
 From: conda-forge <conda-forge@users.noreply.github.com>
 Date: Mon, 27 Apr 2026 11:31:50 +0200
 Subject: [PATCH] Avoid rebuilding core library for Python-only variants
@@ -14,11 +14,11 @@ This ensures Python-only package variants can strictly reuse the staged core obj
  2 files changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/src/cmake/externalpackages.cmake b/src/cmake/externalpackages.cmake
-index f10cfc8..30322a8 100644
+index 3a24bf0..2e439a9 100644
 --- a/src/cmake/externalpackages.cmake
 +++ b/src/cmake/externalpackages.cmake
-@@ -241,6 +241,13 @@ checked_find_package (fmt REQUIRED
- get_target_property(FMT_INCLUDE_DIR fmt::fmt-header-only INTERFACE_INCLUDE_DIRECTORIES)
+@@ -301,6 +301,13 @@ else ()
+ endif ()
  
  
 +###########################################################################
@@ -32,7 +32,7 @@ index f10cfc8..30322a8 100644
  
  list (SORT CFP_ALL_BUILD_DEPS_FOUND COMPARE STRING CASE INSENSITIVE)
 diff --git a/src/libOpenImageIO/CMakeLists.txt b/src/libOpenImageIO/CMakeLists.txt
-index e6a117f..78bd25b 100644
+index 2dfa6dd..1d67278 100644
 --- a/src/libOpenImageIO/CMakeLists.txt
 +++ b/src/libOpenImageIO/CMakeLists.txt
 @@ -122,7 +122,6 @@ endif ()
@@ -44,4 +44,5 @@ index e6a117f..78bd25b 100644
                    OIIO_TBB_VERSION="${TBB_VERSION}"
               )
 -- 
-2.53.0
+2.56.1
+
