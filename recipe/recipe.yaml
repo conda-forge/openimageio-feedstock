@@ -41,10 +41,10 @@ schema_version: 1
 context:
   # https://github.com/AcademySoftwareFoundation/OpenImageIO/releases
   # !!! Double check ocio latest version when oiio is updated as auto bot only discover the "main" oiio changes !!!
-  version: "3.2.2.0"
+  version: "3.2.3.0"
   # https://github.com/AcademySoftwareFoundation/OpenColorIO/releases
   ocio_version: "2.6.0"
-  build_number: 3
+  build_number: 0
   ocio_build_number: 8
 
 recipe:
@@ -53,7 +53,7 @@ recipe:
 
 source:
   - url: https://github.com/AcademySoftwareFoundation/OpenImageIO/releases/download/v${{ version }}/OpenImageIO-${{ version }}.tar.gz
-    sha256: 215b467d1e68cb3e54230b30ff1977aaf79531a3c3829dd4c5945ab685590beb
+    sha256: a15fa20f58fde9647392d003957041be44bce6ff94c18e32f6b87fc013cc9f38
     target_directory: oiio_src
     patches:
       - patches/0004-AVOID_OIIO_CORE_REBUILD_FOR_PYTHON.patch
